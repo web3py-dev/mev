@@ -1,14 +1,14 @@
-# MEV Attack on the BSC
+# MEV   on the BSC
 
 <h4 align="center">
     <p>
         <b>English</b> |
-                <a href="https://github.com/DonggeunYu/MEV-Attack-on-the-BSC/blob/main/README_ko.md">한국어</a>
+                <a href="https://github.com/DonggeunYu/MEV- -on-the-BSC/blob/main/README_ko.md">한국어</a>
     </p>
 </h4>
 
 ## Overview
-This repository implements how to profit from a Maximal Extractable Value (MEV) attack against a Decentralized Exchange (DEX) on the Binance Smart Chain (BSC) network.
+This repository implements how to profit from a Maximal Extractable Value (MEV)   against a Decentralized Exchange (DEX) on the Binance Smart Chain (BSC) network.
 - Since MEV development is directly tied to monetary gain, it's not easy to find resources that are actually helpful. I hope this resource will inspire other developers and add real value to their projects.
 - The project was developed and operational from January 2024 to May 2024.
 - For technical questions and feedback, please use the Issues page in the repository, and for all other inquiries, please contact ddonggeunn@gmail.com.
@@ -18,18 +18,18 @@ This repository implements how to profit from a Maximal Extractable Value (MEV) 
 <br>
 
 ## Content
-- [MEV Attack Bot on BSC](#mev-attack-bot-on-bsc)
+- [MEV   Bot on BSC](#mev- -bot-on-bsc)
   * [Overview](#overview)
   * [Content](#content)
-  * [Transaction Sample for Sandwich Attack](#transaction-sample-for-sandwich-attack)
-    + [Sandwich Attack used bloXroute](#sandwich-attack-used-bloxroute)
-    + [Sandwich Attack used 48 Club](#sandwich-attack-used-48-club)
-    + [Sandwich Attack used General](#sandwich-attack-used-general)
+  * [Transaction Sample for Sandwich  ](#transaction-sample-for-sandwich- )
+    + [Sandwich   used bloXroute](#sandwich- -used-bloxroute)
+    + [Sandwich   used 48 Club](#sandwich- -used-48-club)
+    + [Sandwich   used General](#sandwich- -used-general)
   * [Theoretical Explanation of MEV](#theoretical-explanation-of-mev)
     + [Acronym](#acronym)
     + [The Ideal Flow of the Expected Blockchain](#the-ideal-flow-of-the-expected-blockchain)
     + [Vulnerabilities of DEX Swap](#vulnerabilities-of-dex-swap)
-    + [How to Protect from MEV Attacker](#how-to-protect-from-mev-attacker)
+    + [How to Protect from MEV  er](#how-to-protect-from-mev- er)
       - [Are the Block Proposer and Builder Separated?](#are-the-block-proposer-and-builder-separated-)
   * [Detailed Explanation of Source Code and Formulas](#detailed-explanation-of-source-code-and-formulas)
     + [Project Structure](#project-structure)
@@ -72,9 +72,9 @@ This repository implements how to profit from a Maximal Extractable Value (MEV) 
 <br>
 <br>
 
-## Transaction Sample for Sandwich Attack
+## Transaction Sample for Sandwich  
 
-### Sandwich Attack used bloXroute
+### Sandwich   used bloXroute
 
 |    Type   | Position | Transaction Hash                                                                                                                                                                                                                    | Transfer (WBNB) | MEV-Relay (BNB) | Transaction Fee (BNB) | Profit (BNB)     |
 |:---------:|:--------:|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|-----------------|-----------------------|------------------|
@@ -92,7 +92,7 @@ This repository implements how to profit from a Maximal Extractable Value (MEV) 
 
 <br>
 
-### Sandwich Attack used 48 Club
+### Sandwich   used 48 Club
 
 |     Type     | Position | Transaction Hash                                                                                                                                                                                                                 | Transfer (WBNB) | MEV-Relay (BNB) | Transaction Fee (BNB) | Profit (BNB)      |
 |:------------:|:--------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|-----------------|-----------------------|-------------------|
@@ -112,7 +112,7 @@ This repository implements how to profit from a Maximal Extractable Value (MEV) 
 
 <br>
 
-### Sandwich Attack used General
+### Sandwich   used General
 
 |             Type             | Position | Transaction Hash                                                                                                                                                                                                                                                         | Transfer (WBNB) | MEV-Relay (BNB) | Transaction Fee (BNB) | Profit (BNB)       |
 |:----------------------------:|:--------:|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|-----------------|-----------------------|--------------------|
@@ -161,7 +161,7 @@ This repository implements how to profit from a Maximal Extractable Value (MEV) 
 <br>
 
 ### The Ideal Flow of the Expected Blockchain
-This section is theoretical in nature and contains only the core information needed to develop an MEV attack. For specific implementation details, please refer to the other sections.
+This section is theoretical in nature and contains only the core information needed to develop an MEV  . For specific implementation details, please refer to the other sections.
 
 The theoretically expected block creation process on a blockchain is as follows:
 
@@ -191,7 +191,7 @@ The theoretically expected block creation process on a blockchain is as follows:
 On the blockchain, DEXs make it easier to exchange various tokens. However, users who use DEXs to exchange tokens risk losing their assets. The key to this vulnerability lies in the order of transactions within a block, which can be manipulated to create a security hole.
 
 
-**Arbigrage Attack**
+**Arbigrage  **
 
 - Definition: Arbitrage is a technique that exploits the price difference between two exchanges to make a profit.
 - The process
@@ -201,46 +201,46 @@ On the blockchain, DEXs make it easier to exchange various tokens. However, user
 - The optimization process
   1. You can analyze transactions submitted by others in the Mempool, a collection of transactions that are not yet part of a block. You can calculate whether the transaction calls the DEX and what the expected price change will be.
   2. Once you analyze the transaction, you can calculate the maximum expected profit by taking advantage of the price change opportunity.
-  3. The attacker's transaction must follow immediately after the victim's transaction in order to beat the competition from other attackers and make a profit.
+  3. The  er's transaction must follow immediately after the victim's transaction in order to beat the competition from other  ers and make a profit.
 
-**Sandwich Attack**
+**Sandwich  **
 
-![https://medium.com/coinmonks/demystify-the-dark-forest-on-ethereum-sandwich-attacks-5a3aec9fa33e](images/sandwich.jpg)
+![https://medium.com/coinmonks/demystify-the-dark-forest-on-ethereum-sandwich- s-5a3aec9fa33e](images/sandwich.jpg)
 
-[image source](https://medium.com/coinmonks/demystify-the-dark-forest-on-ethereum-sandwich-attacks-5a3aec9fa33e)
+[image source](https://medium.com/coinmonks/demystify-the-dark-forest-on-ethereum-sandwich- s-5a3aec9fa33e)
 
-- Definition: A technique that manipulates the liquidity of a DEX pool by placing attack transactions in front of or behind the victim's transactions in order to profit from the victim's transactions.
-- Note: This technique is a more complex attack than arbitrage, and unlike arbitrage, it results in a monetary loss to the victim. Victims of a sandwich attack actually suffer a loss of assets.
+- Definition: A technique that manipulates the liquidity of a DEX pool by placing   transactions in front of or behind the victim's transactions in order to profit from the victim's transactions.
+- Note: This technique is a more complex   than arbitrage, and unlike arbitrage, it results in a monetary loss to the victim. Victims of a sandwich   actually suffer a loss of assets.
 - The process
-  1. The attacker artificially increases the price by placing a front-running transaction before the victim's transaction. (The larger the price increase in this process, the more the attacker may also lose money.)
+  1. The  er artificially increases the price by placing a front-running transaction before the victim's transaction. (The larger the price increase in this process, the more the  er may also lose money.)
   2. The victim places a transaction at a higher price than the price expected before the transaction. At this point, the price increase is equal to the difference between the front-running volume and the victim's volume.
-  3. The attacker places a back-running transaction directly after the victim's transaction. This allows the attacker to recover the losses incurred during the front-running process and make additional profits.
+  3. The  er places a back-running transaction directly after the victim's transaction. This allows the  er to recover the losses incurred during the front-running process and make additional profits.
 
 <br>
 <br>
 
-### How to Protect from MEV Attacker
-MEV attacks have a serious adverse impact on the blockchain ecosystem, but blockchain's structural limitations make it difficult to solve this problem fundamentally. Currently, there are only technologies that partially mitigate these issues.
+### How to Protect from MEV  er
+MEV  s have a serious adverse impact on the blockchain ecosystem, but blockchain's structural limitations make it difficult to solve this problem fundamentally. Currently, there are only technologies that partially mitigate these issues.
 
-MEV attackers need to know the victim's transaction information to launch an attack, and this information is exposed to the attacker at the Mempool stage. Therefore, the following strategies can be used to protect the victim's transactions.
+MEV  ers need to know the victim's transaction information to launch an  , and this information is exposed to the  er at the Mempool stage. Therefore, the following strategies can be used to protect the victim's transactions.
 
 
 Steps
 
 1. select a Block Proposer and a Block Builder to build the proposed block.
 2. The victim submits transactions to the private mempool instead of the public mempool.
-3. the attacker analyzes the victim's transactions in the public or private mempool to identify profit opportunities.
-4. The attacker bundles their front-running and back-running transactions with the victim's transactions and submits them to the private Orderflow.
-5. The process involves the attacker returning a portion of the profit gained from the victim (e.g., the attacker may submit MEV fees as gas fees or pay fees to a specific contract address).
+3. the  er analyzes the victim's transactions in the public or private mempool to identify profit opportunities.
+4. The  er bundles their front-running and back-running transactions with the victim's transactions and submits them to the private Orderflow.
+5. The process involves the  er returning a portion of the profit gained from the victim (e.g., the  er may submit MEV fees as gas fees or pay fees to a specific contract address).
 6. Validate the bundle's execution and the appropriateness of the fees to be paid. If multiple bundles are submitted for the same victim's transaction, the bundle with the highest fee is selected.
 7. The Block Proposer looks up transactions in the public mempool and private orderflow. It then organizes and proposes a block that will bring the highest benefit to the Validator.
 8. The selected Validator builds the block proposed by the Block Proposer.
-9. The victim receives a portion of the profit returned by the attacker in step 5.
+9. The victim receives a portion of the profit returned by the  er in step 5.
 
 These services benefit all participants.
 
 - Victim: Losses can be reduced.
-- Attacker: By fixing the order of transactions into a bundle, they can eliminate the risk of failures and errors due to the order of transactions. The risk of errors is eliminated because when you submit a bundle, you test it to make sure it runs without errors. (However, you may incur some losses because you must return some profit to the victim).
+-  er: By fixing the order of transactions into a bundle, they can eliminate the risk of failures and errors due to the order of transactions. The risk of errors is eliminated because when you submit a bundle, you test it to make sure it runs without errors. (However, you may incur some losses because you must return some profit to the victim).
 - Validator: You can maximize your profits. (The Flashbots team [claims](https://hackmd.io/@flashbots/mev-in-eth2) that validators using MEV-Boost can increase their profits by over 60%).
 
 
@@ -293,7 +293,7 @@ The cost of using the node server and bloXroute was significant, and the need to
 - For the region, I recommend New York, the USA, or Germany.
   * By running your node as close as possible to other nodes that publicly receive transactions, you can quickly get your mempool shared in a limited amount of time.
 
-- Do not separate clients and nodes performing MEV attacks from load balancers, etc.
+- Do not separate clients and nodes performing MEV  s from load balancers, etc.
   * While you may want to decentralize your network for the safety of your RPC servers, network speed between MEV clients and nodes is critical.
   * I ran the MEV client and nodes on the same EC2 instance to minimize network loss.
 
@@ -322,9 +322,9 @@ The project supports three paths
 
 <br>
 
-In [Transaction Sample for Sandwich Attack] (#transaction-sample-for-sandwich-attack), you can see that bloXroute and 48 Club have lower profits compared to General. Since MEV attacks are not carried out in isolation, there is inevitably competition from other competitors, which comes at a cost.
+In [Transaction Sample for Sandwich  ] (#transaction-sample-for-sandwich- ), you can see that bloXroute and 48 Club have lower profits compared to General. Since MEV  s are not carried out in isolation, there is inevitably competition from other competitors, which comes at a cost.
 
-First, let's analyze General: General does not use MEV-Relay, so transaction execution and order are not guaranteed during an attack. If you fail to perform DEX transactions in the proper transaction order, you may be victimized by other attackers. If you try to attack after the MEV attack is complete, you may lose the transaction fee. Also, if the amount of tokens in the pool you tried to attack changes, the transaction may fail (assuming another attacker has already tried). Even if it fails, you will still incur gas costs.
+First, let's analyze General: General does not use MEV-Relay, so transaction execution and order are not guaranteed during an  . If you fail to perform DEX transactions in the proper transaction order, you may be victimized by other  ers. If you try to   after the MEV   is complete, you may lose the transaction fee. Also, if the amount of tokens in the pool you tried to   changes, the transaction may fail (assuming another  er has already tried). Even if it fails, you will still incur gas costs.
 
 Next, let's look at bloXroute and 48 Club. There are two main advantages to using MEV-Relay. First, you are guaranteed the order of your transactions, and second, you are not charged if a transaction fails. To eliminate this risk, you need to pay a de-risking fee. The cost of de-risking basically includes the fee you pay to MEV-Relay and the cost of bidding to win the competition.
 
@@ -427,14 +427,14 @@ The test code is located in the following files:
 
 4. pull a `Transaction` out of the queue from each `main` that ran as a multiprocess.
 
-5. Analyze if the transaction can be attacked for profit:
+5. Analyze if the transaction can be  ed for profit:
    1. If the transaction contains a swap from the Uniswap V2 family, quickly validate it using the `calculate_uniswap_v2_sandwich` function.
    2. swaps in the Uniswap V3 series are validated using EVM (pyREVM).
 
-6. If the transaction is determined to have a profit potential, get the validator information to build the next block. Based on the validator address, determine whether to route the attack transaction as General, 48 Club, or bloXroute:
+6. If the transaction is determined to have a profit potential, get the validator information to build the next block. Based on the validator address, determine whether to route the   transaction as General, 48 Club, or bloXroute:
    - Validators for bloXroute can be found with [bsc_mev_validators method](https://docs.bloxroute.com/apis/mev-solution/bsc-bundle-submission/list-of-bsc-validators).
    - 48 Club's can be determined by calling [contract function](https://bscscan.com/address/0x5cc05fde1d231a840061c1a2d7e913cedc8eabaf). (48 Club's Puissant has been deprecated.)
-   - Other validator addresses use the General path. (This leaves them open to attack by others and does not guarantee transaction order.)
+   - Other validator addresses use the General path. (This leaves them open to   by others and does not guarantee transaction order.)
 
 7. Create a sandwich transaction and send the bundle via the selected path.
 
@@ -445,11 +445,11 @@ The test code is located in the following files:
 #### Why is Arbitrage Only Used for General Path?
 The MEV analysis revealed a few important trends:
 
-- **Arbitrage vs. Sandwich Attacks**: When given the opportunity to attack, sandwich attacks tended to yield higher profits than arbitrage. Therefore, when submitting a bundle to MEV-Relay with arbitrage, it was likely to lose in competition with other sandwich attack bundles.
+- **Arbitrage vs. Sandwich  s**: When given the opportunity to  , sandwich  s tended to yield higher profits than arbitrage. Therefore, when submitting a bundle to MEV-Relay with arbitrage, it was likely to lose in competition with other sandwich   bundles.
 
-- **Cautions for General Paths**: If you submit Arbitrage with the General path, the transaction will always be executed unless canceled. This will always result in a GAS cost. If your transaction is placed right after the victim's transaction, you may benefit, but if you lose the race to other arbitrage attackers, you may lose money due to the GAS cost.
+- **Cautions for General Paths**: If you submit Arbitrage with the General path, the transaction will always be executed unless canceled. This will always result in a GAS cost. If your transaction is placed right after the victim's transaction, you may benefit, but if you lose the race to other arbitrage  ers, you may lose money due to the GAS cost.
 
-- **Speed up Mempool registration**: Due to the lack of node optimization, we did not have enough opportunity to compete with other attackers via the generic path. Researching ways to make it faster for attackers to register their arbitrage transactions to the mempool could increase profits (however, the large cost outlay prevented continued experimentation).
+- **Speed up Mempool registration**: Due to the lack of node optimization, we did not have enough opportunity to compete with other  ers via the generic path. Researching ways to make it faster for  ers to register their arbitrage transactions to the mempool could increase profits (however, the large cost outlay prevented continued experimentation).
 
 
 <br>
@@ -625,7 +625,7 @@ Trace the transaction as above to catch the swap event.
 
 ### Formula Parts
 #### Reasons Why Understanding DEX AMM is Important
-The fundamental reason attackers can seize profit opportunities lies within DEX AMMs. This is because the same trade can yield different profits depending on the AMM's calculation.
+The fundamental reason  ers can seize profit opportunities lies within DEX AMMs. This is because the same trade can yield different profits depending on the AMM's calculation.
 
 In this part, we will analyze the AMMs on the DEX and implement an efficient formula to maximize profit.
 
@@ -963,14 +963,14 @@ def get_multi_hop_optimal_amount_in(data: List[Tuple[int, int, int, int]]):
 
 ## EigenPhi is Overhyped
 ### When Sandwich is Recognized as an Arbitrage
-[EigenPhi](https://eigenphi.io) is a web service that allows you to track and analyze MEV attacks. The main page shows the profit per address. For example, it says that one address made a profit of \$30,803,554.37 in one week. Is this true?
+[EigenPhi](https://eigenphi.io) is a web service that allows you to track and analyze MEV  s. The main page shows the profit per address. For example, it says that one address made a profit of \$30,803,554.37 in one week. Is this true?
 
 
 ![](images/eigenphi_1.png)
 
 <br>
 
-If you click on that address, you'll see a history of MEV attacks. Let's analyze one of these attacks.
+If you click on that address, you'll see a history of MEV  s. Let's analyze one of these  s.
 
 ![](images/eigenphi_2.png)
 
@@ -996,11 +996,11 @@ In the above transaction, the position in the block is number 3. Position 2 is m
 
 ![](images/eigenphi_4.png)
 
-Do you see the same number we saw in transaction 3? That's adjusting the depth of liquidity. The attack labeled as arbitrage was actually a sandwich attack. Let's actually calculate the profit.
+Do you see the same number we saw in transaction 3? That's adjusting the depth of liquidity. The   labeled as arbitrage was actually a sandwich  . Let's actually calculate the profit.
 
 $1424.92365 \text{ WBNB} - 1421.26829 \text{ WBNB} + (5.28327 \text{ WBNB} - 5.26888 \text{ WBNB}) - 2.96989 \text{ BNB} = 0.69986 \text{ WBNB}$
 
-The attacker's actual profit was $419.916 ($0.69986 \times 600$), not the $821,381.16 shown in EigenPhi.
+The  er's actual profit was $419.916 ($0.69986 \times 600$), not the $821,381.16 shown in EigenPhi.
 
 <br>
 <br>
@@ -1008,12 +1008,12 @@ The attacker's actual profit was $419.916 ($0.69986 \times 600$), not the $821,3
 ### When Doing Sandwich Using 48 Club
 
 
-The attack recorded in [transaction](https://eigenphi.io/mev/bsc/tx/0x8231ec4d8105694d404ec64ce7f08807c86f7a8dcb4e90dbbeee50ee8ae98110) is a sandwich attack. The profit, after subtracting the cost from the revenue of this transaction, amounts to $22.455143.
+The   recorded in [transaction](https://eigenphi.io/mev/bsc/tx/0x8231ec4d8105694d404ec64ce7f08807c86f7a8dcb4e90dbbeee50ee8ae98110) is a sandwich  . The profit, after subtracting the cost from the revenue of this transaction, amounts to $22.455143.
 
 
 ![](images/eigenphi_5.png)
 
-Looking at all transactions in the block, there is a suspicious transaction at position 0, as shown below. This transaction is suspicious because the sending address and receiving address are the same, and the sending address matches the sending address of the transaction that performed the sandwich attack.
+Looking at all transactions in the block, there is a suspicious transaction at position 0, as shown below. This transaction is suspicious because the sending address and receiving address are the same, and the sending address matches the sending address of the transaction that performed the sandwich  .
 
 <br>
 
@@ -1028,9 +1028,9 @@ Let's take a closer look at the suspicious transaction: It was a transfer to you
 ![](images/eigenphi_7.png)
 [0th transaction at BscScan](https://bscscan.com/tx/0x57159629b44d1f2e9383b1f21ef7a223696026094146b25503b995fc6b41b308)
 
-The Sandwich attacker reduced the profit from $22.455143 to $2.155413 with the 0th transaction.
+The Sandwich  er reduced the profit from $22.455143 to $2.155413 with the 0th transaction.
 
-The cost of the gas submitted is paid to the Validator. The Sandwich attacker won the bundle for the victim's transactions by outbidding the other attackers. Transaction 0 was used to pay for the gas to secure the winning bid in the 48 Club bidding process.
+The cost of the gas submitted is paid to the Validator. The Sandwich  er won the bundle for the victim's transactions by outbidding the other  ers. Transaction 0 was used to pay for the gas to secure the winning bid in the 48 Club bidding process.
 
 This may raise a question: why did we separate the transaction that pays the fee? We could have included the fee in transaction 1, but the transaction cost is calculated as $\frac{Gas Usage \times Gas Price}{10^9} \text{BNB}$. While $GasPrice$ can be used to control the fee, it is difficult to accurately calculate $Gas Usage$ quickly enough. This is why we fixed $GasUsage=21,000$ in transaction 0 and controlled the fee with $GasPrice$.
 
@@ -1046,7 +1046,7 @@ The fees on the Ethereum network can be excessively high, which prompted my choi
 To further optimize transaction costs, you can use the 48 Club's Soul Point feature to perform transactions at 0 Gwei.
 
 #### Do you plan to continue developing arbitrage or MEV in the future?
-I can no longer operate due to insufficient funds. I determined that $100K to $1M worth of tokens were necessary to make a net profit from sandwich attacks.
+I can no longer operate due to insufficient funds. I determined that $100K to $1M worth of tokens were necessary to make a net profit from sandwich  s.
 
 
 
@@ -1077,10 +1077,10 @@ I can no longer operate due to insufficient funds. I determined that $100K to $1
 
 ## Star History
 
-<a href="https://star-history.com/#DonggeunYu/MEV-Attack-on-the-BSC&Date">
+<a href="https://star-history.com/#DonggeunYu/MEV- -on-the-BSC&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=DonggeunYu/MEV-Attack-on-the-BSC&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=DonggeunYu/MEV-Attack-on-the-BSC&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=DonggeunYu/MEV-Attack-on-the-BSC&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=DonggeunYu/MEV- -on-the-BSC&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=DonggeunYu/MEV- -on-the-BSC&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=DonggeunYu/MEV- -on-the-BSC&type=Date" />
  </picture>
 </a>
